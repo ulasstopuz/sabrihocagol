@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sabri Hoca Golleri</title>
+    <style>
+        /* Genel Sayfa Ayarları */
+        body {
+            background-color: white; /* Beyaz arka plan */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            /* İçeriği dikeyde ortalamak için esnek kutu modeli */
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh; /* Ekran yüksekliğinin %90'ını kapla */
+        }
+
+        /* Başlık Ayarları */
+        h1 {
+            color: #333;
+            margin-bottom: auto; /* Başlığı yukarı iter */
+            font-size: 24px;
+        }
+
+        /* Ortadaki İçerik Alanı */
+        .icerik-alani {
+            margin-top: auto;
+            margin-bottom: auto; /* Dikeyde tam ortaya gelmesi için */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Tıklanabilir Dikdörtgen Kutu */
+        .tikla-kutusu {
+            background-color: #f8f9fa; /* Hafif gri bir ton ki beyazda kaybolmasın */
+            border: 3px solid #007bff; /* Mavi çerçeve */
+            color: #007bff; /* Mavi yazı rengi */
+            padding: 25px 40px; /* Kutunun iç boşluğu */
+            border-radius: 12px; /* Köşeleri yuvarlatma */
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer; /* Bilgisayarda üzerine gelince el işareti çıksın */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Hafif gölge */
+            transition: transform 0.1s; /* Tıklama efekti için geçiş */
+            max-width: 80%; /* Telefondan taşmaması için */
+        }
+
+        /* Kutuya tıklanınca hafif küçülme efekti */
+        .tikla-kutusu:active {
+            transform: scale(0.98);
+            background-color: #e2e6ea;
+        }
+
+        /* Resmin Ayarları */
+        #sonuc-resmi {
+            display: none; /* Başlangıçta gizli olacak */
+            margin-top: 20px;
+        }
+        
+        #sonuc-resmi img {
+            max-width: 100%; /* Resim ekran genişliğini aşmasın */
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #fff; /* Resim etrafına beyaz çerçeve */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sabri Hocanın Attığı En Güzel Goller</h1>
+
+    <div class="icerik-alani">
+        
+        <div class="tikla-kutusu" id="tetikleyici-kutu" onclick="resmiGoster()">
+            Golleri İzlemek için tıkla
+        </div>
+
+        <div id="sonuc-resmi">
+            <img src="https://i.hizliresim.com/kylfzq5.jpg" alt="Sabri Hoca Efsane An">
+        </div>
+
+    </div>
+
+    <script>
+        function resmiGoster() {
+            // 1. Kutuyu gizle
+            document.getElementById('tetikleyici-kutu').style.display = 'none';
+            // 2. Resmi görünür yap
+            document.getElementById('sonuc-resmi').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
